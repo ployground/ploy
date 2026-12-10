@@ -1,4 +1,5 @@
 from __future__ import unicode_literals
+from base64 import b64decode
 from functools import partial
 from lazy import lazy
 from ploy.common import BaseMaster, BaseInstance
@@ -103,7 +104,7 @@ class Instance(BaseInstance):
                 continue
             host_keys.append((
                 key_type,
-                key_class(data=paramiko.py3compat.decodebytes(fields[1]))))
+                key_class(data=b64decode(fields[1]))))
         return host_keys
 
     def get_ssh_fingerprints(self):

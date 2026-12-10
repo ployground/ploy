@@ -450,3 +450,11 @@ def test_missing_host_key_ask_answer_yes_and_try_again(mock, tempdir, sshclient)
 
 def test_instance_get_fingerprint():
     pass
+
+
+def test_ssh_pub_host_keys(instance):
+    instance.config['ssh-host-keys'] = (
+        'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJCQAzTEfJ4T+aPSsNnDumXANZPP1JMcyDqHovxwVA+A')
+    ((key_type, key),) = instance.get_ssh_pub_host_keys()
+    assert key_type == 'ssh-ed25519'
+    assert key.get_name() == 'ssh-ed25519'
